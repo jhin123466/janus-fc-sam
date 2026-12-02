@@ -1,11 +1,14 @@
 #!/bin/bash
 # fc 候选 Top20 DFT 验证: xTB 优化 -> G16 B3LYP/def2svp 单点 -> 提取 HOMO/LUMO/偶极
 set -u
-export g16root=/opt
-export GAUSS_EXEDIR=/opt/g16/bsd:/opt/g16
-V=/mnt/sda/yml_sysu/sams_research/dft_verify_top20
-PY=/mnt/sda/yml_sysu/envs/dft/bin/python
-NWORK=12
+export g16root=${g16root:-/opt}
+export GAUSS_EXEDIR=${GAUSS_EXEDIR:-/opt/g16/bsd:/opt/g16}
+# Paths are taken from the environment; override everything on the command line:
+#   V=/scratch/verify PY=/path/to/python NWORK=8 bash verify_run.sh
+V=${V:-$PWD/dft_verify_top20}          # working dir (SMILES in, results out)
+PY=${PY:-python}                        # python with rdkit + xtb bindings
+G16=${G16:-/opt/g16/g16}
+NWORK=${NWORK:-12}
 mkdir -p "$V"
 cd "$V"
 
@@ -50,7 +53,7 @@ worker() {
     [ -z "$TASK" ] && break
     DIR=$V/$TASK
     echo "[w$w] start $TASK $(date +%H:%M:%S)"
-    ( cd $DIR && export GAUSS_SCRDIR=$DIR/scratch && /opt/g16/g16 $TASK.com > $TASK.log 2>&1 )
+    ( cd $DIR && export GAUSS_SCRDIR=$DIR/scratch && $G16 $TASK.com > $TASK.log 2>&1 )
     echo "[w$w] done $TASK RC=$? $(date +%H:%M:%S)"
     rm -f "$V/.lock_$TASK"
   done
