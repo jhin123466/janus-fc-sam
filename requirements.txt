@@ -1,0 +1,17 @@
+# Core: constraint layer, ranking, seed design, tests.
+# Everything model-free runs with just these four.
+rdkit>=2023.9
+selfies==1.0.3          # JANUS 1.0.3 pins this; other versions need new alphabets
+janus-ga==1.0.3         # the search engine itself
+numpy>=1.21
+joblib>=1.2
+
+# --- optional: the surrogate fitness stack (janusfc/scorers/tm_mace.py) ---
+# Needs model weights plus a Transformer-M checkout; see janusfc/config.py.
+# torch>=1.9
+# ase>=3.22
+# mace-torch
+
+# --- optional: development ---
+# pytest
+# matplotlib            # only if you want to extend the plotting helpers

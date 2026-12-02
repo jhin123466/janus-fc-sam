@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Run artefacts (regenerated, often large)
+out/
+_run*/
+*_output/
+slurm-*.out
+logs/
+*.log
+
+# Model weights and fingerprints (never distributed)
+*.pt
+*.pth
+*.ckpt
+*.model
+*.joblib
+tm_homo_ft_head.pt
+known_mols_fps.joblib
+mace_sams/
+
+# Per-round generated tables (keep the released seed CSVs, ignore the rest)
+seeds/design_v4_annotated2.csv
+
+# OS
+.DS_Store
+Thumbs.db

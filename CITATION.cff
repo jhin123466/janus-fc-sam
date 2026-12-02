@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite both this repository and JANUS."
+title: "Constrained JANUS for SAM molecular design"
+abstract: >-
+  A fixed-core, chemistry-constrained genetic-algorithm workflow for designing
+  self-assembled-monolayer molecules: a learned-whitelist molecular filter, a curated
+  SELFIES alphabet, an eight-axis seed population, surrogate-model fitness with an
+  explicit DFT gate, and the measured record of thirteen design rounds.
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/jhin123466/janus-fc-sam"
+authors:
+  - alias: jhin123466
+    name-particle: ""
+version: 0.1.0
+date-released: 2026-12-02
+keywords:
+  - genetic algorithm
+  - inverse molecular design
+  - self-assembled monolayer
+  - perovskite solar cell
+  - JANUS
+  - cheminformatics
+references:
+  - type: article
+    title: "JANUS: Parallel Tempered Genetic Algorithm Guided by Deep Neural Networks for Inverse Molecular Design"
+    authors:
+      - family-names: Nigam
+        given-names: AkshatKumar
+      - family-names: Pollice
+        given-names: Robert
+      - family-names: Tom
+        given-names: Gary
+      - family-names: Friederich
+        given-names: Pascal
+      - family-names: Willatt
+        given-names: Maxwell
+      - family-names: Aspuru-Guzik
+        given-names: Alán
+    journal: Digital Discovery
+    volume: 2
+    start: 1800
+    year: 2023
+    doi: 10.1039/D3DD00077E
