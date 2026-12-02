@@ -7,33 +7,43 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from janusfc.alphabet import build_alphabet  # noqa: E402
+from janusfc.alphabet import build_alphabet, describe  # noqa: E402
 
 
 def test_no_charged_or_exotic_tokens():
-    for mode in ("open", "fc"):
-        a = build_alphabet(mode)
-        assert not [t for t in a if "+1expl" in t or "-1expl" in t],             f"{mode}: charged tokens survived"
-        assert not {"[I]", "[S]", "[=S]", "[#S]"} & set(a), f"{mode}: bare S/I survived"
-        assert not [t for t in a if t.startswith("Branch3")], f"{mode}: Branch3 survived"
+    a = build_alphabet()
+    assert not [t for t in a if "+1expl" in t or "-1expl" in t]
+    assert "[I]" not in a
+    assert not [t for t in a if t.startswith("Branch3")]
 
 
-def test_open_alphabet_has_ring_tokens():
-    """Fused cores (benzofurocarbazole) cannot be spelled without ring tokens."""
-    a = set(build_alphabet("open"))
-    assert any("Ring" in t for t in a)
+def test_sulfur_is_kept():
+    """Regression: [S] is the sulfur atom, not a junk token.  Dropping it made
+    thiophene unspellable while the seed set contained thiophene."""
+    import selfies as sf
+    from rdkit import Chem
+
+    assert "[S]" in build_alphabet()
+    e = sf.encoder("c1ccsc1")
+    assert "[S]" in sf.split_selfies(e)
+    assert Chem.MolFromSmiles(sf.decoder(e)) is not None
 
 
-def test_fc_alphabet_is_closed():
-    a = set(build_alphabet("fc"))
-    assert not [t for t in a if "Ring" in t]
+def test_ring_tokens_are_kept():
+    """Fused cores (benzofurocarbazole) cannot be spelled without ring closures."""
+    assert any("Ring" in t for t in build_alphabet())
 
 
-def test_alphabet_is_a_strict_subset_of_default():
+def test_is_a_strict_subset_of_the_library_default():
     import selfies as sf
     full = set(sf.get_semantic_robust_alphabet())
-    for mode in ("open", "fc"):
-        assert set(build_alphabet(mode)) <= full
+    a = set(build_alphabet())
+    assert a < full
+    assert len(a) >= 25
+
+
+def test_describe_runs():
+    assert "tokens" in describe()
 
 
 if __name__ == "__main__":

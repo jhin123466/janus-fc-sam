@@ -27,7 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="fixed-core constrained JANUS round")
     ap.add_argument("--out-dir", required=True, type=Path)
     # --- chemistry / constraint layer ---
-    ap.add_argument("--learn-source", type=Path, default=config.SEEDS / "learn_source_v4.txt",
+    ap.add_argument("--learn-source", type=Path, required=True,
                     help="seed file the substituent/chain whitelist is learned from")
     ap.add_argument("--extra-learn-source", type=Path, default=None,
                     help="optional second learning source (e.g. an enumeration pool)")
@@ -44,7 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--num-exchanges", type=int, default=5)
     ap.add_argument("--num-workers", type=int, default=1)
     ap.add_argument("--top-mols", type=int, default=5)
-    ap.add_argument("--alphabet", choices=["open", "fc", "default"], default="open")
+    ap.add_argument("--alphabet", choices=["curated", "default"], default="curated")
     ap.add_argument("--no-classifier", action="store_true")
     ap.add_argument("--no-fragments", action="store_true")
     ap.add_argument("--seed", type=int, default=None, help="numpy RNG seed (reproducibility)")
@@ -85,10 +85,10 @@ def main(argv=None):
 
     if args.alphabet == "default":
         alpha = None
-        print("[runner] WARNING using the library default alphabet (junk source)", flush=True)
+        print("[runner] WARNING library default alphabet (~61 tokens, junk source)", flush=True)
     else:
-        alpha = build_alphabet(args.alphabet)
-        print("[runner] " + describe(args.alphabet), flush=True)
+        alpha = build_alphabet()
+        print("[runner] " + describe(), flush=True)
 
     if args.scorer == "tm_mace":
         from janusfc.scorers import tm_mace as sc

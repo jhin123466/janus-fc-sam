@@ -1,10 +1,7 @@
-"""Path/config resolution for the JANUS-FC package.
+"""Path/config resolution.  All inputs come from the caller or the environment —
+nothing in this package reads a data directory of its own.
 
-Everything that used to be hard-coded to one HPC account or one workstation
-(`/public/home/lym/janus_fc`, `/mnt/sda/...`) is resolved here from environment
-variables, so the same code runs on any machine.
-
-    JANUSFC_WORKDIR      working dir holding the model weights + reference fingerprints
+    JANUSFC_WORKDIR      dir holding the model weights + reference fingerprints
                          (default: current working directory)
     JANUSFC_TM_ROOT      Transformer-M checkout / run dir (default: JANUSFC_WORKDIR)
     JANUSFC_MACE_DIR     dir holding samdomain_dipole_ft.model (default: WORKDIR/mace_sams)
@@ -28,15 +25,13 @@ MACE_DIR = _p("JANUSFC_MACE_DIR", WORKDIR / "mace_sams")
 FT_HEAD = _p("JANUSFC_FT_HEAD", WORKDIR / "tm_homo_ft_head.pt")
 NOVELTY_FPS = _p("JANUSFC_NOVELTY_FPS", WORKDIR / "known_mols_fps.joblib")
 
-# repository root (…/janusfc/config.py -> …)
 REPO = Path(__file__).resolve().parents[1]
-SEEDS = REPO / "seeds"
 
 
 def report() -> str:
     return "\n".join(
         f"{k:<14} {v}" for k, v in [
             ("WORKDIR", WORKDIR), ("TM_ROOT", TM_ROOT), ("MACE_DIR", MACE_DIR),
-            ("FT_HEAD", FT_HEAD), ("NOVELTY_FPS", NOVELTY_FPS), ("SEEDS", SEEDS),
+            ("FT_HEAD", FT_HEAD), ("NOVELTY_FPS", NOVELTY_FPS),
         ]
     )
